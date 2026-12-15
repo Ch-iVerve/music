@@ -251,6 +251,10 @@ export default {
   // 上游是 40 + 60；封面放大到 44% 后这里若还留 60%，多出的 4% 会被 .main 的 overflow:hidden
   // 裁掉——歌词行尾缺字、跳转按钮整块不可见（2026-09-24 修）
   flex: 0 0 56%;
+  // min-width 必须显式为 0：flex 子项默认 min-width:auto，而歌词行里的 .line 是 inline-block，
+  // 最小内容宽度等于最长一行歌词——评论面板打开时 flex-basis:30% 压不回 30%（实测 1310 宽容器里
+  // 仍占 623px），歌词伸进右侧半透明评论面板下方，透出来与评论文字重叠（2026-12-15 修）。
+  min-width: 0;
   // padding: 0 30px;
   position: relative;
   transition: flex-basis @transition-normal;
